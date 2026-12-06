@@ -1,0 +1,7 @@
+seq,official,replica,status,detail
+1,ISSUE/E11/Ali/Custodian,ISSUE/E11/Ali/Custodian,MATCH,Identical record
+2,ISSUE/E12/Sara/Custodian,ISSUE/E12/Sara/Assistant,CONFLICT,authority: official=Custodian vs replica=Assistant
+3,RETURN/E11/Ali/Custodian,-,MISSING_IN_REPLICA,"Official has RETURN/E11/Ali/Custodian, replica has '-'"
+4,ISSUE/E11/Noor/Custodian,ISSUE/E11/Noor/Custodian,MATCH,Identical record
+5,-,RETURN/E12/Sara/Custodian,EXTRA_IN_REPLICA,"Official has '-', replica has RETURN/E12/Sara/Custodian"
+6,RETURN/E12/Sara/Custodian,RETURN/E12/Ali/Custodian,CONFLICT,borrower: official=Sara vs replica=Ali

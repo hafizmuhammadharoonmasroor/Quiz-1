@@ -1,0 +1,36 @@
+$ python3 q5_solution.py
+=== PART (a): BOUNDED MINING AT DIFFICULTY 3 (BUDGET = 2048/ROUND) ===
+
+Miner A (data='ISSUE E41', difficulty=3):
+  Round 1 [0..2047]: EXHAUSTED_BUDGET
+  Round 2 [2048..4095]: EXHAUSTED_BUDGET
+  Round 3 [4096..6143]: EXHAUSTED_BUDGET
+  Round 4 [6144..8191]: EXHAUSTED_BUDGET
+  Round 5 [8192..10239]: EXHAUSTED_BUDGET
+  Round 6 [10240..10324]: SUCCESS
+  -> Winning Nonce: 10324
+  -> Full Digest:   000b41b3ec8d329a85074f1b880486590c63bcd383e80e3226c6696a29919013
+  -> Total Attempts:10325
+  -> Elapsed Time:  76.577 ms
+
+Miner B (data='ISSUE E42', difficulty=3):
+  Round 1 [0..2047]: EXHAUSTED_BUDGET
+  Round 2 [2048..4095]: EXHAUSTED_BUDGET
+  Round 3 [4096..6143]: EXHAUSTED_BUDGET
+  Round 4 [6144..8191]: EXHAUSTED_BUDGET
+  Round 5 [8192..8326]: SUCCESS
+  -> Winning Nonce: 8326
+  -> Full Digest:   0008ed6783de056cb85d3e1fc5beb48d2c52159db861efe69a5df95fd4491bb1
+  -> Total Attempts:8327
+  -> Elapsed Time:  63.907 ms
+
+=== PART (b): INDEPENDENT VERIFICATION & TAMPER TESTS ===
+Verify Miner A original: {'claimed_digest': '000b41b3ec8d329a85074f1b880486590c63bcd383e80e3226c6696a29919013', 'recomputed_digest': '000b41b3ec8d329a85074f1b880486590c63bcd383e80e3226c6696a29919013', 'claimed_meets_target': True, 'digest_matches_header': True, 'recomputed_meets_target': True, 'complete_verification_pass': True}
+Verify Miner B original: {'claimed_digest': '0008ed6783de056cb85d3e1fc5beb48d2c52159db861efe69a5df95fd4491bb1', 'recomputed_digest': '0008ed6783de056cb85d3e1fc5beb48d2c52159db861efe69a5df95fd4491bb1', 'claimed_meets_target': True, 'digest_matches_header': True, 'recomputed_meets_target': True, 'complete_verification_pass': True}
+Test Case 1 (previous_hash='parent-B', old nonce & digest): {'claimed_digest': '000b41b3ec8d329a85074f1b880486590c63bcd383e80e3226c6696a29919013', 'recomputed_digest': '120289ee72f5688f24ae0fc64bd3e7feebce0ca4ce55e5886117e54d730272ab', 'claimed_meets_target': True, 'digest_matches_header': False, 'recomputed_meets_target': False, 'complete_verification_pass': False}
+Test Case 2 (original header & nonce, digest='0'*64): {'claimed_digest': '0000000000000000000000000000000000000000000000000000000000000000', 'recomputed_digest': '000b41b3ec8d329a85074f1b880486590c63bcd383e80e3226c6696a29919013', 'claimed_meets_target': True, 'digest_matches_header': False, 'recomputed_meets_target': True, 'complete_verification_pass': False}
+
+=== PART (c): MINER A AT DIFFICULTY 4 ===
+Miner A (difficulty=4): rounds=14, winning_nonce=28322, attempts=28323, elapsed=246.060 ms
+Digest: 00001301ee9a4a94ca2302ae656fff0bf964515aa138dc725e35fbbd89f1f399
+Comparison (Diff 3 vs Diff 4): nonce 10324 vs 28322 (2.74x attempts)

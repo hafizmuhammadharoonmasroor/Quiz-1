@@ -1,0 +1,29 @@
+$ python3 q2_solution.py
+=== PART (a): ORIGINAL QUEUE EXECUTION ===
+T1 [X->Y (40, n=1)]: ACCEPT (Valid transfer) | Balances={'X': 15, 'Y': 65, 'Z': 20} | NextNonces={'X': 2, 'Y': 1, 'Z': 1}
+T2 [X->Z (20, n=2)]: REJECT (Insufficient funds: X has 15, needs 20) | Balances={'X': 15, 'Y': 65, 'Z': 20} | NextNonces={'X': 2, 'Y': 1, 'Z': 1}
+T3 [Y->Z (50, n=1)]: ACCEPT (Valid transfer) | Balances={'X': 15, 'Y': 15, 'Z': 70} | NextNonces={'X': 2, 'Y': 2, 'Z': 1}
+T4 [Z->X (45, n=2)]: REJECT (Invalid nonce: got 2, expected 1) | Balances={'X': 15, 'Y': 15, 'Z': 70} | NextNonces={'X': 2, 'Y': 2, 'Z': 1}
+T5 [Z->X (45, n=1)]: ACCEPT (Valid transfer) | Balances={'X': 60, 'Y': 15, 'Z': 25} | NextNonces={'X': 2, 'Y': 2, 'Z': 2}
+T6 [X->Z (20, n=2)]: ACCEPT (Valid transfer) | Balances={'X': 40, 'Y': 15, 'Z': 45} | NextNonces={'X': 3, 'Y': 2, 'Z': 2}
+T7 [Y->X (15, n=1)]: REJECT (Invalid nonce: got 1, expected 2) | Balances={'X': 40, 'Y': 15, 'Z': 45} | NextNonces={'X': 3, 'Y': 2, 'Z': 2}
+T8 [Y->X (15, n=2)]: ACCEPT (Valid transfer) | Balances={'X': 55, 'Y': 0, 'Z': 45} | NextNonces={'X': 3, 'Y': 3, 'Z': 2}
+
+=== PART (a): SWAPPED QUEUE (T4 <-> T5 EXCHANGED) ===
+T1 [X->Y (40, n=1)]: ACCEPT (Valid transfer) | Balances={'X': 15, 'Y': 65, 'Z': 20} | NextNonces={'X': 2, 'Y': 1, 'Z': 1}
+T2 [X->Z (20, n=2)]: REJECT (Insufficient funds: X has 15, needs 20) | Balances={'X': 15, 'Y': 65, 'Z': 20} | NextNonces={'X': 2, 'Y': 1, 'Z': 1}
+T3 [Y->Z (50, n=1)]: ACCEPT (Valid transfer) | Balances={'X': 15, 'Y': 15, 'Z': 70} | NextNonces={'X': 2, 'Y': 2, 'Z': 1}
+T5 [Z->X (45, n=1)]: ACCEPT (Valid transfer) | Balances={'X': 60, 'Y': 15, 'Z': 25} | NextNonces={'X': 2, 'Y': 2, 'Z': 2}
+T4 [Z->X (45, n=2)]: REJECT (Insufficient funds: Z has 25, needs 45) | Balances={'X': 60, 'Y': 15, 'Z': 25} | NextNonces={'X': 2, 'Y': 2, 'Z': 2}
+T6 [X->Z (20, n=2)]: ACCEPT (Valid transfer) | Balances={'X': 40, 'Y': 15, 'Z': 45} | NextNonces={'X': 3, 'Y': 2, 'Z': 2}
+T7 [Y->X (15, n=1)]: REJECT (Invalid nonce: got 1, expected 2) | Balances={'X': 40, 'Y': 15, 'Z': 45} | NextNonces={'X': 3, 'Y': 2, 'Z': 2}
+T8 [Y->X (15, n=2)]: ACCEPT (Valid transfer) | Balances={'X': 55, 'Y': 0, 'Z': 45} | NextNonces={'X': 3, 'Y': 3, 'Z': 2}
+
+=== PART (b): BLOCKCHAIN CONSTRUCTION & STRUCTURAL MUTATION TESTS ===
+Original chain validation: (True, 'Valid chain (all hashes and links intact)')
+Copy (i) Block 2 removed: (False, 'Block 2 (height 3): previous_hash mismatch with preceding block')
+Copy (ii) Blocks 1 & 2 swapped: (False, 'Block 1 (height 2): previous_hash mismatch with preceding block')
+
+=== PART (c): REPLAY ATTACK INSIDE BLOCK 3 WITH RECOMPUTED HASH ===
+Hash-link validation on Copy (c): (True, 'Valid chain (all hashes and links intact)')
+State-transition replay from genesis on Copy (c): (False, 'Block 3 tx T1: nonce mismatch (got 1, expected 3)')

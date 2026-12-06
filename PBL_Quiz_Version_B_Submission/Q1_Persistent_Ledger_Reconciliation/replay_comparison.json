@@ -1,0 +1,85 @@
+{
+  "official_replay": [
+    {
+      "seq": 1,
+      "record": "ISSUE/E11/Ali/Custodian",
+      "decision": "ACCEPT",
+      "reason": "E11 issued to Ali"
+    },
+    {
+      "seq": 2,
+      "record": "ISSUE/E12/Sara/Custodian",
+      "decision": "ACCEPT",
+      "reason": "E12 issued to Sara"
+    },
+    {
+      "seq": 3,
+      "record": "RETURN/E11/Ali/Custodian",
+      "decision": "ACCEPT",
+      "reason": "E11 returned by Ali"
+    },
+    {
+      "seq": 4,
+      "record": "ISSUE/E11/Noor/Custodian",
+      "decision": "ACCEPT",
+      "reason": "E11 issued to Noor"
+    },
+    {
+      "seq": 5,
+      "record": "-",
+      "decision": "SKIP",
+      "reason": "Absent record (-)"
+    },
+    {
+      "seq": 6,
+      "record": "RETURN/E12/Sara/Custodian",
+      "decision": "ACCEPT",
+      "reason": "E12 returned by Sara"
+    }
+  ],
+  "official_final_custody": {
+    "E11": "Noor",
+    "E12": "AVAILABLE"
+  },
+  "replica_replay": [
+    {
+      "seq": 1,
+      "record": "ISSUE/E11/Ali/Custodian",
+      "decision": "ACCEPT",
+      "reason": "E11 issued to Ali"
+    },
+    {
+      "seq": 2,
+      "record": "ISSUE/E12/Sara/Assistant",
+      "decision": "REJECT",
+      "reason": "Unauthorized authority 'Assistant' (only Custodian allowed)"
+    },
+    {
+      "seq": 3,
+      "record": "-",
+      "decision": "SKIP",
+      "reason": "Absent record (-)"
+    },
+    {
+      "seq": 4,
+      "record": "ISSUE/E11/Noor/Custodian",
+      "decision": "REJECT",
+      "reason": "Asset E11 already issued to Ali"
+    },
+    {
+      "seq": 5,
+      "record": "RETURN/E12/Sara/Custodian",
+      "decision": "REJECT",
+      "reason": "Asset E12 is not currently issued"
+    },
+    {
+      "seq": 6,
+      "record": "RETURN/E12/Ali/Custodian",
+      "decision": "REJECT",
+      "reason": "Asset E12 is not currently issued"
+    }
+  ],
+  "replica_final_custody": {
+    "E11": "Ali"
+  }
+}

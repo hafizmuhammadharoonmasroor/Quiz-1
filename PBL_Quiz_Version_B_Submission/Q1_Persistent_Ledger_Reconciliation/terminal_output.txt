@@ -1,0 +1,26 @@
+$ python3 q1_solution.py
+=== PART (a): RECONCILIATION REPORT ===
+Seq 1: [MATCH] Official=ISSUE/E11/Ali/Custodian | Replica=ISSUE/E11/Ali/Custodian -> Identical record
+Seq 2: [CONFLICT] Official=ISSUE/E12/Sara/Custodian | Replica=ISSUE/E12/Sara/Assistant -> authority: official=Custodian vs replica=Assistant
+Seq 3: [MISSING_IN_REPLICA] Official=RETURN/E11/Ali/Custodian | Replica=- -> Official has RETURN/E11/Ali/Custodian, replica has '-'
+Seq 4: [MATCH] Official=ISSUE/E11/Noor/Custodian | Replica=ISSUE/E11/Noor/Custodian -> Identical record
+Seq 5: [EXTRA_IN_REPLICA] Official=- | Replica=RETURN/E12/Sara/Custodian -> Official has '-', replica has RETURN/E12/Sara/Custodian
+Seq 6: [CONFLICT] Official=RETURN/E12/Sara/Custodian | Replica=RETURN/E12/Ali/Custodian -> borrower: official=Sara vs replica=Ali
+
+=== PART (b): REPLAY OFFICIAL LEDGER ===
+Seq 1 (ISSUE/E11/Ali/Custodian): ACCEPT - E11 issued to Ali
+Seq 2 (ISSUE/E12/Sara/Custodian): ACCEPT - E12 issued to Sara
+Seq 3 (RETURN/E11/Ali/Custodian): ACCEPT - E11 returned by Ali
+Seq 4 (ISSUE/E11/Noor/Custodian): ACCEPT - E11 issued to Noor
+Seq 5 (-): SKIP - Absent record (-)
+Seq 6 (RETURN/E12/Sara/Custodian): ACCEPT - E12 returned by Sara
+Final Official Custody: {'E11': 'Noor', 'E12': 'AVAILABLE'}
+
+=== PART (b): REPLAY DEPARTMENT REPLICA ===
+Seq 1 (ISSUE/E11/Ali/Custodian): ACCEPT - E11 issued to Ali
+Seq 2 (ISSUE/E12/Sara/Assistant): REJECT - Unauthorized authority 'Assistant' (only Custodian allowed)
+Seq 3 (-): SKIP - Absent record (-)
+Seq 4 (ISSUE/E11/Noor/Custodian): REJECT - Asset E11 already issued to Ali
+Seq 5 (RETURN/E12/Sara/Custodian): REJECT - Asset E12 is not currently issued
+Seq 6 (RETURN/E12/Ali/Custodian): REJECT - Asset E12 is not currently issued
+Final Replica Custody: {'E11': 'Ali'}

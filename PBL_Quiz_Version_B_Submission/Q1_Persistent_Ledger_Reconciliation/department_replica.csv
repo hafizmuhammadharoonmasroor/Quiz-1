@@ -1,0 +1,7 @@
+seq,event,asset,borrower,authority
+1,ISSUE,E11,Ali,Custodian
+2,ISSUE,E12,Sara,Assistant
+3,-,-,-,-
+4,ISSUE,E11,Noor,Custodian
+5,RETURN,E12,Sara,Custodian
+6,RETURN,E12,Ali,Custodian

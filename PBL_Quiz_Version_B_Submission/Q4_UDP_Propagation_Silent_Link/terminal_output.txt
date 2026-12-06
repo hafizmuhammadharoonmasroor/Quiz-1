@@ -1,0 +1,70 @@
+$ python3 q4_solution.py
+=== PART (a): FULL SCENARIO (M1..M8) ===
+--- M1 -> P0: {'payload': 'ISSUE E31', 'id': '5d34ab3e3fd0c50ae65bfa6d687d39d692d0e3c8e1a43dc5bda606cc6465bb0a'} ---
+P0: ACCEPT payload='ISSUE E31' | FORWARD to P1
+P1: ACCEPT payload='ISSUE E31' | DROP forward to P2 (link P1->P2 silent)
+--- M2 -> P2: {'payload': 'ISSUE E31', 'id': '5d34ab3e3fd0c50ae65bfa6d687d39d692d0e3c8e1a43dc5bda606cc6465bb0a'} ---
+P2: ACCEPT payload='ISSUE E31' | FORWARD to P3
+P3: ACCEPT payload='ISSUE E31' | FORWARD to P0
+P0: DUPLICATE ignored payload='ISSUE E31' (id=5d34ab3e3fd0...)
+--- M3 -> P3: {'payload': 'RETURN E31', 'id': '07453f4caff5425f29452648ef8db06672eea0833b7317063d1373c82ccda3ef'} ---
+P3: ACCEPT payload='RETURN E31' | FORWARD to P0
+P0: ACCEPT payload='RETURN E31' | FORWARD to P1
+P1: ACCEPT payload='RETURN E31' | DROP forward to P2 (link P1->P2 silent)
+--- M4: RESTORED P1 -> P2 forwarding link ---
+--- M5 -> P1: {'payload': 'ISSUE E31', 'id': '5d34ab3e3fd0c50ae65bfa6d687d39d692d0e3c8e1a43dc5bda606cc6465bb0a'} ---
+P1: DUPLICATE ignored payload='ISSUE E31' (id=5d34ab3e3fd0...)
+--- M6 -> P0: {'payload': 'ISSUE E32', 'id': '07453f4caff5425f29452648ef8db06672eea0833b7317063d1373c82ccda3ef'} ---
+P0: REJECT digest mismatch for payload='ISSUE E32' (id=07453f4caff5...)
+--- M7 -> P1: {'payload': 'ISSUE E32', 'id': 'e05b9d5b80f1325fc73344446078a90116a4e13393c698a9d438f9aeeb9c934c'} ---
+P1: ACCEPT payload='ISSUE E32' | FORWARD to P2
+P2: ACCEPT payload='ISSUE E32' | FORWARD to P3
+P3: ACCEPT payload='ISSUE E32' | FORWARD to P0
+P0: ACCEPT payload='ISSUE E32' | FORWARD to P1
+P1: DUPLICATE ignored payload='ISSUE E32' (id=e05b9d5b80f1...)
+--- M8 -> P2: {'payload': 'ISSUE E33'} ---
+P2: REJECT missing required fields (payload/id) -> {'payload': 'ISSUE E33'}
+
+Ordered Receipt History (Part a):
+  P0: ['ISSUE E31', 'RETURN E31', 'ISSUE E32']
+  P1: ['ISSUE E31', 'RETURN E31', 'ISSUE E32']
+  P2: ['ISSUE E31', 'ISSUE E32']
+  P3: ['ISSUE E31', 'RETURN E31', 'ISSUE E32']
+
+=== PART (b): CLEAN RUN WITH M2 OMITTED + POST-M8 M1 INJECTION AT P2 ===
+--- M1 -> P0: {'payload': 'ISSUE E31', 'id': '5d34ab3e3fd0c50ae65bfa6d687d39d692d0e3c8e1a43dc5bda606cc6465bb0a'} ---
+P0: ACCEPT payload='ISSUE E31' | FORWARD to P1
+P1: ACCEPT payload='ISSUE E31' | DROP forward to P2 (link P1->P2 silent)
+--- M3 -> P3: {'payload': 'RETURN E31', 'id': '07453f4caff5425f29452648ef8db06672eea0833b7317063d1373c82ccda3ef'} ---
+P3: ACCEPT payload='RETURN E31' | FORWARD to P0
+P0: ACCEPT payload='RETURN E31' | FORWARD to P1
+P1: ACCEPT payload='RETURN E31' | DROP forward to P2 (link P1->P2 silent)
+--- M4: RESTORED P1 -> P2 forwarding link ---
+--- M5 -> P1: {'payload': 'ISSUE E31', 'id': '5d34ab3e3fd0c50ae65bfa6d687d39d692d0e3c8e1a43dc5bda606cc6465bb0a'} ---
+P1: DUPLICATE ignored payload='ISSUE E31' (id=5d34ab3e3fd0...)
+--- M6 -> P0: {'payload': 'ISSUE E32', 'id': '07453f4caff5425f29452648ef8db06672eea0833b7317063d1373c82ccda3ef'} ---
+P0: REJECT digest mismatch for payload='ISSUE E32' (id=07453f4caff5...)
+--- M7 -> P1: {'payload': 'ISSUE E32', 'id': 'e05b9d5b80f1325fc73344446078a90116a4e13393c698a9d438f9aeeb9c934c'} ---
+P1: ACCEPT payload='ISSUE E32' | FORWARD to P2
+P2: ACCEPT payload='ISSUE E32' | FORWARD to P3
+P3: ACCEPT payload='ISSUE E32' | FORWARD to P0
+P0: ACCEPT payload='ISSUE E32' | FORWARD to P1
+P1: DUPLICATE ignored payload='ISSUE E32' (id=e05b9d5b80f1...)
+--- M8 -> P2: {'payload': 'ISSUE E33'} ---
+P2: REJECT missing required fields (payload/id) -> {'payload': 'ISSUE E33'}
+--- M9 (Post-M8 M1 at P2) -> P2: {'payload': 'ISSUE E31', 'id': '5d34ab3e3fd0c50ae65bfa6d687d39d692d0e3c8e1a43dc5bda606cc6465bb0a'} ---
+P2: ACCEPT payload='ISSUE E31' | FORWARD to P3
+P3: ACCEPT payload='ISSUE E31' | FORWARD to P0
+P0: DUPLICATE ignored payload='ISSUE E31' (id=5d34ab3e3fd0...)
+
+Receipt History Immediately AFTER M8 (Before final M1 injection at P2):
+  P0: ['ISSUE E31', 'RETURN E31', 'ISSUE E32']
+  P1: ['ISSUE E31', 'RETURN E31', 'ISSUE E32']
+  P2: ['ISSUE E32']
+  P3: ['RETURN E31', 'ISSUE E32']
+
+Receipt History AFTER Final M1 Injection at P2:
+  P0: ['ISSUE E31', 'RETURN E31', 'ISSUE E32']
+  P1: ['ISSUE E31', 'RETURN E31', 'ISSUE E32']
+  P2: ['ISSUE E32', 'ISSUE E31']
+  P3: ['RETURN E31', 'ISSUE E32', 'ISSUE E31']
